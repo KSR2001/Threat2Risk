@@ -1,0 +1,58 @@
+# Local-only bootstrap, configuration and secrets
+FIRST_PROMPT.md
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.toml
+*.local.yaml
+*.local.yml
+*.local.ini
+secrets/
+credentials/
+*.pem
+*.key
+
+# Private source documents, company records, indexes and reports
+/local_data/
+/outputs/
+/private/
+/private-source-documents/
+/private-company-data/
+*.pdf
+# Explicitly authored, public synthetic PDF fixture
+!/demo/sources/synthetic_threat_pages.pdf
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.xlsx
+*.xlsm
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.log
+
+# Python and tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+/build/
+/dist/
+
+# Local editors and operating-system files
+.idea/
+.vscode/
+.DS_Store

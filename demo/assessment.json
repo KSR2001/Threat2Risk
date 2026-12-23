@@ -1,0 +1,357 @@
+{
+  "assessment_id": "DEMO-2026-12-15",
+  "company_id": "WCR",
+  "dataset_version": "0.1.0",
+  "assessment_date": "2026-12-15",
+  "observations": [
+    {
+      "id": "S-01",
+      "source": {
+        "document_id": "DEMO-THREAT-001",
+        "section": "Identity threats",
+        "excerpt": "A hypothetical adversary uses stolen employee credentials to access cloud applications where additional authentication is absent."
+      },
+      "behavior": "A hypothetical adversary uses stolen employee credentials to access cloud applications where additional authentication is absent.",
+      "asset_ids": [
+        "A-01",
+        "A-02",
+        "A-06"
+      ],
+      "evidence_ids": [
+        "E-01",
+        "E-02"
+      ],
+      "safety_related": false,
+      "risk_name": "Workforce credential compromise",
+      "affected_technology": "Internet-accessible workforce cloud identity and dependent applications",
+      "control_ids": [
+        "C-01",
+        "C-02"
+      ],
+      "applicability": "applicable",
+      "mapping_rationale": "The stolen workforce credential scenario relates to the identity platform A-01 and its dependent ERP and engineering workspace. The baseline credential-compromise scenario covers these assets. E-01 and E-02 document the MFA trend.",
+      "business_consequence": "Unauthorized access could expose engineering information and interrupt business applications.",
+      "assumptions": [
+        "The hypothetical threat behavior is credible for internet-accessible workforce sign-ins.",
+        "Ordinal levels are illustrative analyst estimates, with no confirmed WurstCase incident."
+      ],
+      "uncertainties": [
+        "Exception remediation and its effectiveness require verification."
+      ],
+      "ratings": {
+        "inherent": {
+          "likelihood": 4,
+          "impact": 4,
+          "rationale": "Credible exposed identity scenario with major business consequences before controls."
+        },
+        "current": {
+          "likelihood": 4,
+          "impact": 4,
+          "rationale": "MFA coverage declined from 96% to 92% and 12 exceptions have expired; assess likelihood at 4 with impact unchanged."
+        },
+        "target": {
+          "likelihood": 2,
+          "impact": 4,
+          "rationale": "Estimate likelihood 2 after addressing exceptions and verifying access controls; the impact remains major."
+        }
+      },
+      "treatment": {
+        "option": "reduce",
+        "action": "Resolve overdue MFA exceptions, restore documented coverage, and verify conditional-access enforcement.",
+        "owner_role": "IT Security Manager"
+      },
+      "attack_techniques": [
+        {
+          "technique_id": "T1078",
+          "source": {
+            "document_id": "ATTACK-V20.1-T1078",
+            "section": "T1078",
+            "excerpt": "Misuse of credentials belonging to legitimately provisioned accounts can give an adversary access to an environment."
+          },
+          "rationale": "The hypothetical behavior uses stolen valid workforce credentials, consistent with the indexed technique summary."
+        }
+      ]
+    },
+    {
+      "id": "S-02",
+      "source": {
+        "document_id": "DEMO-THREAT-001",
+        "section": "Operational disruption",
+        "excerpt": "A hypothetical ransomware event disrupts scheduling and access to production orders."
+      },
+      "behavior": "A hypothetical ransomware event disrupts scheduling and access to production orders.",
+      "asset_ids": [
+        "A-02",
+        "A-03",
+        "A-05"
+      ],
+      "evidence_ids": [
+        "E-04",
+        "E-05"
+      ],
+      "safety_related": false,
+      "risk_name": "Ransomware disruption of production planning",
+      "baseline_risk_id": "R-02",
+      "affected_technology": "Corporate endpoints, ERP recovery and dependent industrial production",
+      "control_ids": [
+        "C-03",
+        "C-04"
+      ],
+      "applicability": "applicable",
+      "mapping_rationale": "A-02 and A-05 support production orders and recovery, with A-03 an operational dependency. The existing R-02 covers this scenario. E-04 and E-05 document prevention and recovery gaps.",
+      "business_consequence": "Production scheduling and assembly operations could be interrupted for a prolonged period.",
+      "assumptions": [
+        "Material prevention and recovery gaps support reassessing the likelihood of disruptive ransomware.",
+        "No actual infection or incident is asserted."
+      ],
+      "uncertainties": [
+        "Confirm the scope of missing EDR heartbeats and repeat the recovery exercise."
+      ],
+      "ratings": {
+        "inherent": {
+          "likelihood": 4,
+          "impact": 5,
+          "rationale": "A credible disruptive ransomware scenario with severe production impact."
+        },
+        "current": {
+          "likelihood": 4,
+          "impact": 5,
+          "rationale": "Partial endpoint reporting and restoration above the recovery objective support a proposed increase in likelihood."
+        },
+        "target": {
+          "likelihood": 2,
+          "impact": 4,
+          "rationale": "Estimate lower likelihood and impact following verified endpoint coverage and recovery testing."
+        }
+      },
+      "treatment": {
+        "option": "reduce",
+        "action": "Reconcile 18 missing EDR heartbeats and repeat ERP recovery testing against the eight-hour objective.",
+        "owner_role": "Head of Operations"
+      }
+    },
+    {
+      "id": "S-03",
+      "source": {
+        "document_id": "DEMO-THREAT-001",
+        "section": "Supply chain exposure",
+        "excerpt": "A hypothetical attacker compromises a supplier maintenance identity and attempts to reach an industrial automation network."
+      },
+      "behavior": "A hypothetical attacker compromises a supplier maintenance identity and attempts to reach an industrial automation network.",
+      "asset_ids": [
+        "A-03",
+        "A-04"
+      ],
+      "evidence_ids": [
+        "E-06",
+        "E-07"
+      ],
+      "safety_related": true,
+      "risk_name": "Supplier remote access compromise affecting OT",
+      "baseline_risk_id": "R-03",
+      "affected_technology": "Supplier maintenance identities, remote access gateway and plant automation network",
+      "control_ids": [
+        "C-02",
+        "C-05",
+        "C-06"
+      ],
+      "applicability": "applicable",
+      "mapping_rationale": "A-03 and A-04 represent the documented remote maintenance path. E-06 is overdue and E-07 identifies standing supplier access; specialist review is required.",
+      "business_consequence": "Unauthorized OT access could disrupt production and potentially affect worker safety.",
+      "assumptions": [
+        "Remote maintenance is a relevant potential access path."
+      ],
+      "uncertainties": [
+        "Current segmentation boundary effectiveness and the safety impact of compromise are unverified."
+      ],
+      "treatment": {
+        "option": "reduce",
+        "action": "Request current segmentation evidence, reconcile three standing vendor accounts and obtain OT specialist review.",
+        "owner_role": "OT Engineering Manager"
+      }
+    },
+    {
+      "id": "S-04",
+      "source": {
+        "document_id": "DEMO-THREAT-001",
+        "section": "Internet-facing systems",
+        "excerpt": "A hypothetical threat brief reports exploitation of a remote maintenance gateway technology family."
+      },
+      "behavior": "A hypothetical threat brief reports exploitation of a remote maintenance gateway technology family.",
+      "asset_ids": [
+        "A-04"
+      ],
+      "evidence_ids": [
+        "E-08"
+      ],
+      "safety_related": false,
+      "risk_name": "Exploitation of internet-facing remote access gateway",
+      "affected_technology": "Remote maintenance gateway technology family",
+      "control_ids": [
+        "C-06",
+        "C-07"
+      ],
+      "applicability": "uncertain",
+      "mapping_rationale": "A-04 is internet-facing and R-05 covers gateway exploitation; E-08 does not establish current patch verification or whether the exact version is affected.",
+      "business_consequence": "If applicable, gateway exploitation could expose remote maintenance and dependent production systems.",
+      "assumptions": [
+        "Gateway technology family is a potential match requiring product verification."
+      ],
+      "uncertainties": [
+        "Affected vendor, product, version and patch status are unconfirmed."
+      ],
+      "treatment": {
+        "option": "reduce",
+        "action": "Verify gateway product, firmware version, exposure and patch records before revising the rating.",
+        "owner_role": "Infrastructure Manager"
+      }
+    },
+    {
+      "id": "S-05",
+      "source": {
+        "document_id": "DEMO-THREAT-001",
+        "section": "Social engineering and fraud",
+        "excerpt": "A hypothetical impersonator uses generated audio and a forged urgent email to request a supplier bank account change."
+      },
+      "behavior": "A hypothetical impersonator uses generated audio and a forged urgent email to request a supplier bank account change.",
+      "asset_ids": [
+        "A-08"
+      ],
+      "evidence_ids": [
+        "E-11"
+      ],
+      "safety_related": false,
+      "risk_name": "Supplier payment redirection through impersonation",
+      "affected_technology": "Email-based supplier requests and accounts payable payment workflow",
+      "control_ids": [
+        "C-10"
+      ],
+      "applicability": "applicable",
+      "mapping_rationale": "A-08 is the relevant business process. E-11 records partial independent verification. Payment redirection is a distinct scenario from the six existing baseline risks.",
+      "business_consequence": "An unauthorized bank-detail change could redirect supplier payments and cause material financial loss.",
+      "assumptions": [
+        "The hypothetical generated audio and forged email could reach staff handling supplier details.",
+        "Illustrative levels reflect partial existing verification and dual authorization."
+      ],
+      "uncertainties": [
+        "Actual fraud exposure and callback testing require owner verification."
+      ],
+      "owner_role": "Finance Director",
+      "ratings": {
+        "inherent": {
+          "likelihood": 4,
+          "impact": 4,
+          "rationale": "Potential impersonation through email and voice can cause major payment loss absent safeguards."
+        },
+        "current": {
+          "likelihood": 3,
+          "impact": 4,
+          "rationale": "Dual authorization exists but independent callbacks are inconsistently recorded; credible possible fraud remains."
+        },
+        "target": {
+          "likelihood": 2,
+          "impact": 4,
+          "rationale": "Estimate restricted likelihood after independent callback and change verification become consistently evidenced."
+        }
+      },
+      "treatment": {
+        "option": "reduce",
+        "action": "Require independent callback verification for every bank-detail change and reconcile dual authorizations.",
+        "owner_role": "Finance Director"
+      }
+    },
+    {
+      "id": "S-06",
+      "source": {
+        "document_id": "DEMO-THREAT-001",
+        "section": "AI application security",
+        "excerpt": "A hypothetical malicious document attempts to manipulate the engineering assistant into revealing sensitive information."
+      },
+      "behavior": "A hypothetical malicious document attempts to manipulate the engineering assistant into revealing sensitive information.",
+      "asset_ids": [
+        "A-07",
+        "A-06"
+      ],
+      "evidence_ids": [
+        "E-10"
+      ],
+      "safety_related": false,
+      "risk_name": "Engineering AI assistant discloses sensitive information",
+      "affected_technology": "Engineering AI assistant pilot and confidential document workspace",
+      "control_ids": [
+        "C-09"
+      ],
+      "applicability": "uncertain",
+      "mapping_rationale": "A-07 accesses selected A-06 engineering documents and R-06 covers disclosure. E-10 records pending leakage and malicious-document test results.",
+      "business_consequence": "If feasible, malicious document manipulation could disclose confidential engineering information.",
+      "assumptions": [
+        "The selected internal pilot has the documented read access only."
+      ],
+      "uncertainties": [
+        "Prompt-injection feasibility, data leakage paths and business consequences require authorized testing."
+      ],
+      "treatment": {
+        "option": "reduce",
+        "action": "Complete authorized leakage and malicious-document tests and review pilot data scope and least privilege.",
+        "owner_role": "Digital Innovation Lead"
+      }
+    },
+    {
+      "id": "S-07",
+      "source": {
+        "document_id": "DEMO-THREAT-001",
+        "section": "Applicability test",
+        "excerpt": "A hypothetical exploit targets a specialist satellite navigation platform, which is absent from the supplied corporate asset inventory."
+      },
+      "behavior": "A hypothetical exploit targets a specialist satellite navigation platform, which is absent from the supplied corporate asset inventory.",
+      "asset_ids": [],
+      "evidence_ids": [],
+      "safety_related": false,
+      "risk_name": "Specialist satellite navigation platform exploitation",
+      "affected_technology": "Specialist satellite navigation platform",
+      "control_ids": [],
+      "applicability": "no_known_exposure",
+      "mapping_rationale": "Reviewed the supplied eight-asset company inventory. No specialist satellite navigation platform is documented.",
+      "business_consequence": "No company-specific consequence is established by the documented inventory.",
+      "assumptions": [
+        "The supplied inventory defines the scope of this assessment."
+      ],
+      "uncertainties": [
+        "Inventory coverage may be incomplete; confirm if the technology is later discovered."
+      ]
+    },
+    {
+      "id": "S-08",
+      "source": {
+        "document_id": "DEMO-THREAT-001",
+        "section": "Duplicate detection test",
+        "excerpt": "Reprocess the observation represented by S-01 from the same source."
+      },
+      "behavior": "Reprocess the observation represented by S-01 from the same source.",
+      "asset_ids": [
+        "A-01",
+        "A-02",
+        "A-06"
+      ],
+      "evidence_ids": [
+        "E-01",
+        "E-02"
+      ],
+      "safety_related": false,
+      "risk_name": "Workforce credential compromise",
+      "affected_technology": "Internet-accessible workforce cloud identity and dependent applications",
+      "control_ids": [
+        "C-01",
+        "C-02"
+      ],
+      "applicability": "applicable",
+      "mapping_rationale": "This is an explicitly marked repeat of the S-01 observation from the same document. Retain the original risk association.",
+      "business_consequence": "Same potential business consequence as the original workforce credential scenario.",
+      "assumptions": [
+        "Repeat the original source observation for duplicate handling."
+      ],
+      "uncertainties": [],
+      "duplicate_of": "S-01"
+    }
+  ]
+}

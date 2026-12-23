@@ -1,0 +1,9 @@
+observation_id,risk_id,risk,owner_role,classification,review_status,baseline_residual,original_draft_residual,active_residual,reviewed_residual,active_target,priority_basis,source_locator
+S-02,R-02,Ransomware disruption of production planning,Head of Operations,update_candidate,pending,15,20,20,15,8,Active residual,DEMO-THREAT-001 · Section Operational disruption
+S-01,R-01,Workforce credential compromise,IT Security Manager,update_candidate,accepted,12,16,16,16,8,Active residual,DEMO-THREAT-001 · Section Identity threats
+S-05,R-NEW-c539ab4d04c7e498576aa167e561bb3df19fa7f9cc02b1d3859aae6d3682795a,Supplier payment redirection through impersonation,Finance Director,new_risk_candidate,pending,,12,12,,8,Active residual,DEMO-THREAT-001 · Section Social engineering and fraud
+S-03,R-03,Supplier remote access compromise affecting OT,OT Engineering Manager,review_required,pending,10,,,10,,Baseline residual (review),DEMO-THREAT-001 · Section Supply chain exposure
+S-04,R-05,Exploitation of internet-facing remote access gateway,Infrastructure Manager,review_required,pending,10,,,10,,Baseline residual (review),DEMO-THREAT-001 · Section Internet-facing systems
+S-06,R-06,Engineering AI assistant discloses sensitive information,Digital Innovation Lead,review_required,pending,8,,,8,,Baseline residual (review),DEMO-THREAT-001 · Section AI application security
+S-07,,Specialist satellite navigation platform exploitation,,no_known_exposure,pending,,,,,,Unscored,DEMO-THREAT-001 · Section Applicability test
+,R-04,Unauthorized disclosure of engineering documents,Engineering Director,baseline only,,12,,,12,,No new finding,

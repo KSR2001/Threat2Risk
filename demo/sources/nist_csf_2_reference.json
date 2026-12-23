@@ -1,0 +1,23 @@
+{
+  "document": {
+    "document_id": "NIST-CSF-2.0-SELECTED-SUMMARIES",
+    "title": "NIST CSF 2.0 — selected Core outcome summaries",
+    "source_type": "framework_summary",
+    "publisher": "National Institute of Standards and Technology (reference); Threat2Risk (summaries)",
+    "version": "CSF 2.0 / OSCAL catalog 1.2.1",
+    "published_on": "2024-02-26",
+    "permission": "public_information",
+    "source_url": "https://github.com/usnistgov/oscal-content/blob/5006f18c8047643eaa70e35dd0d20a58bcc41856/nist.gov/CSF/v2.0/json/NIST_CSF_v2.0_catalog.json"
+  },
+  "sections": [
+    {"section": "ID.AM-01", "text": "Summary: Keep an up-to-date inventory of organizational hardware assets."},
+    {"section": "PR.AA-01", "text": "Summary: Manage authorized identities and their associated credentials across people, services and devices."},
+    {"section": "PR.AA-03", "text": "Summary: Verify the identity of people, services and devices through authentication."},
+    {"section": "PR.AA-05", "text": "Summary: Establish, enforce and periodically review access rights under least privilege and separation of duties."},
+    {"section": "PR.DS-11", "text": "Summary: Establish and safeguard data backups, keep them maintained and exercise recovery testing."},
+    {"section": "PR.IR-01", "text": "Summary: Prevent unauthorized logical use of and access to networks and computing environments."},
+    {"section": "PR.PS-02", "text": "Summary: Maintain and retire software according to its risk, including replacing or removing it where appropriate."},
+    {"section": "DE.CM-01", "text": "Summary: Monitor networks and their services for signs of potentially harmful activity."},
+    {"section": "RC.RP-03", "text": "Summary: Confirm the integrity of backup and restoration assets before relying on them for recovery."}
+  ]
+}

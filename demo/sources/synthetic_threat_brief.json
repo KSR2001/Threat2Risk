@@ -1,0 +1,21 @@
+{
+  "document": {
+    "document_id": "DEMO-THREAT-001",
+    "title": "WurstCase Synthetic Cyber Threat Brief — December 2026",
+    "source_type": "synthetic_threat_fixture",
+    "publisher": "Threat2Risk",
+    "version": "0.1.0",
+    "published_on": "2026-12-12",
+    "permission": "synthetic"
+  },
+  "sections": [
+    {"section": "Identity threats", "text": "Fictional identity compromise scenario. A hypothetical adversary uses stolen employee credentials to access cloud applications where additional authentication is absent."},
+    {"section": "Operational disruption", "text": "A hypothetical ransomware event disrupts scheduling and access to production orders. Recovery readiness depends on endpoint coverage and verified restoration exercises."},
+    {"section": "Supply chain exposure", "text": "A hypothetical attacker compromises a supplier maintenance identity and attempts to reach an industrial automation network. Standing remote access and network segmentation warrant examination."},
+    {"section": "Internet-facing systems", "text": "A hypothetical threat brief reports exploitation of a remote maintenance gateway technology family. The actual product version and patch evidence must be verified before assessing applicability."},
+    {"section": "Social engineering and fraud", "text": "A hypothetical impersonator uses generated audio and a forged urgent email to request a supplier bank account change. Independent verification of payment instructions is relevant."},
+    {"section": "AI application security", "text": "A hypothetical malicious document attempts to manipulate the engineering assistant into revealing sensitive information. Authorized prompt-injection and leakage tests can help evaluate the exposure."},
+    {"section": "Applicability test", "text": "A hypothetical exploit targets a specialist satellite navigation platform, which is absent from the supplied corporate asset inventory."},
+    {"section": "Duplicate detection test", "text": "Reprocess the observation represented by S-01 from the same source. The original observation is in the Identity threats section."}
+  ]
+}
