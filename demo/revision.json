@@ -1,0 +1,22 @@
+{
+  "expected_revision_id": null,
+  "analyst": "Demo analyst",
+  "rationale": "Illustrative S-01 sensitivity review assuming severe disruption of dependent business applications. This is a fictional analyst judgment for the isolated demo.",
+  "ratings": {
+    "inherent": {
+      "likelihood": 4,
+      "impact": 5,
+      "rationale": "Assume severe disruption of dependent ERP and engineering applications for this sensitivity exercise before safeguards. The exposed identity scenario remains credible."
+    },
+    "current": {
+      "likelihood": 4,
+      "impact": 5,
+      "rationale": "E-01 and E-02 document declining MFA coverage and overdue exceptions. Retain the original likelihood and test the assumed severe business impact; no actual incident is asserted."
+    },
+    "target": {
+      "likelihood": 2,
+      "impact": 5,
+      "rationale": "Estimate reduced likelihood only after resolving MFA exceptions and verifying access controls. The illustrative severe impact assumption remains."
+    }
+  }
+}

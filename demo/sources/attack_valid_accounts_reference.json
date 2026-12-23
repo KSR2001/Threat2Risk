@@ -1,0 +1,15 @@
+{
+  "document": {
+    "document_id": "ATTACK-V20.1-T1078",
+    "title": "MITRE ATT&CK® Valid Accounts technique reference summary",
+    "source_type": "attack_technique_reference",
+    "publisher": "The MITRE Corporation (reference); Threat2Risk (summary)",
+    "version": "ATT&CK v20.1 / T1078 v3.0",
+    "published_on": "2026-10-13",
+    "permission": "public_information",
+    "source_url": "https://attack.mitre.org/techniques/T1078/"
+  },
+  "sections": [
+    {"section": "T1078", "text": "Summary: Misuse of credentials belonging to legitimately provisioned accounts can give an adversary access to an environment."}
+  ]
+}

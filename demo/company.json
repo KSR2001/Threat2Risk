@@ -1,0 +1,90 @@
+{
+  "dataset_version": "0.1.0",
+  "fictional": true,
+  "description": "Invented company, systems, assessments and evidence for the Threat2Risk demonstration. All records are synthetic.",
+  "company": {
+    "id": "WCR",
+    "name": "WurstCase Robotics GmbH",
+    "industry": "Industrial food-processing machinery manufacturing",
+    "country": "Germany",
+    "employees": 500,
+    "annual_revenue_eur": 78000000,
+    "products": ["Automated sausage-stuffing machines", "Pretzel conveyor systems", "Packaging robotics"],
+    "sites": [
+      {"id": "SITE-01", "name": "Bratburg Headquarters and Plant", "employees": 320},
+      {"id": "SITE-02", "name": "Brezelheim Assembly and Service Centre", "employees": 180}
+    ],
+    "business_priorities": ["Worker safety", "Production continuity", "On-time delivery", "Protection of engineering designs", "Customer and employee data protection"],
+    "baseline_date": "2026-09-30",
+    "assessment_date": "2026-12-15"
+  },
+  "risk_methodology": {
+    "scale": "5 x 5 ordinal matrix",
+    "score_formula": "likelihood multiplied by impact",
+    "ratings": [
+      {"min": 1, "max": 4, "label": "Low"},
+      {"min": 5, "max": 9, "label": "Moderate"},
+      {"min": 10, "max": 16, "label": "High"},
+      {"min": 17, "max": 25, "label": "Critical"}
+    ],
+    "likelihood_criteria": {
+      "1": "Rare: exceptional circumstances and minimal known exposure",
+      "2": "Unlikely: plausible scenario with restricted exposure",
+      "3": "Possible: credible scenario affecting known assets",
+      "4": "Likely: credible threat, material exposure or significant control weakness",
+      "5": "Almost certain: recurring or actively observed organization-specific activity"
+    },
+    "impact_criteria": {
+      "1": "Negligible: local disruption with minimal business effect",
+      "2": "Minor: limited downtime or loss within a team",
+      "3": "Moderate: interruption of an important business process or contained disclosure",
+      "4": "Major: substantial operational, financial or confidentiality impact",
+      "5": "Severe: prolonged production stoppage, potential serious safety impact or major business loss"
+    },
+    "risk_appetite": "High and critical residual risks require management review and a documented treatment decision. Safety-related risks require specialist review.",
+    "scoring_note": "Illustrative organizational criteria. Assessors document rationale and uncertainty. External threat frequency alone does not determine organization-specific likelihood."
+  },
+  "assets": [
+    {"id": "A-01", "name": "Workforce identity platform", "type": "Cloud identity", "owner_role": "IT Security Manager", "business_process": "Workforce authentication", "criticality": 4, "data_classification": "Restricted", "exposure": "Internet-accessible sign-in for 500 employees", "dependencies": []},
+    {"id": "A-02", "name": "Production planning and ERP", "type": "Hybrid application", "owner_role": "Head of Operations", "business_process": "Order processing and production scheduling", "criticality": 5, "data_classification": "Confidential", "exposure": "Employee access via corporate identity", "dependencies": ["A-01", "A-05"]},
+    {"id": "A-03", "name": "Industrial automation network", "type": "OT PLC and HMI network", "owner_role": "OT Engineering Manager", "business_process": "Assembly line operations", "criticality": 5, "data_classification": "Confidential", "exposure": "Two plants, segmented networks, controlled remote maintenance", "dependencies": ["A-02", "A-04"]},
+    {"id": "A-04", "name": "Supplier remote maintenance gateway", "type": "Remote access gateway", "owner_role": "OT Security Engineer", "business_process": "External machinery support", "criticality": 5, "data_classification": "Restricted", "exposure": "Internet-facing gateway for 24 external support identities", "dependencies": ["A-01"]},
+    {"id": "A-05", "name": "Backup and disaster recovery platform", "type": "Hybrid infrastructure", "owner_role": "Infrastructure Manager", "business_process": "Service recovery", "criticality": 5, "data_classification": "Restricted", "exposure": "Restricted management network and backup storage", "dependencies": []},
+    {"id": "A-06", "name": "Engineering and customer document workspace", "type": "Cloud collaboration", "owner_role": "Engineering Director", "business_process": "Design collaboration and customer documentation", "criticality": 4, "data_classification": "Confidential", "exposure": "Employee and approved supplier collaboration", "dependencies": ["A-01"]},
+    {"id": "A-07", "name": "Engineering AI assistant pilot", "type": "AI-enabled internal application", "owner_role": "Digital Innovation Lead", "business_process": "Technical documentation assistance", "criticality": 3, "data_classification": "Confidential", "exposure": "75 internal pilot users; read access to selected engineering documents", "dependencies": ["A-01", "A-06"]},
+    {"id": "A-08", "name": "Accounts payable and bank payment workflow", "type": "Financial business process", "owner_role": "Finance Director", "business_process": "Supplier invoice and payment processing", "criticality": 4, "data_classification": "Restricted", "exposure": "Email-based supplier requests and authenticated payment platform", "dependencies": ["A-01", "A-02"]}
+  ],
+  "controls": [
+    {"id": "C-01", "name": "Workforce MFA and conditional access", "owner_role": "IT Security Manager", "asset_ids": ["A-01", "A-02", "A-06", "A-08"], "criteria": "MFA enforced for all workforce accounts; exceptions documented and time-limited"},
+    {"id": "C-02", "name": "Privileged and supplier access reviews", "owner_role": "IT Security Manager", "asset_ids": ["A-01", "A-04"], "criteria": "Quarterly access review with approval and exception tracking"},
+    {"id": "C-03", "name": "Endpoint detection and response", "owner_role": "SOC Lead", "asset_ids": ["A-02", "A-05"], "criteria": "All in-scope supported endpoints report to monitoring platform"},
+    {"id": "C-04", "name": "Backup restoration testing", "owner_role": "Infrastructure Manager", "asset_ids": ["A-02", "A-05"], "criteria": "Quarterly recovery exercise meets assigned recovery time objective"},
+    {"id": "C-05", "name": "IT and OT network segmentation", "owner_role": "OT Engineering Manager", "asset_ids": ["A-03", "A-04"], "criteria": "Approved traffic paths, documented firewall rule reviews and tested network boundaries"},
+    {"id": "C-06", "name": "Controlled vendor remote maintenance", "owner_role": "OT Security Engineer", "asset_ids": ["A-03", "A-04"], "criteria": "Named vendor accounts, approved time-limited access and session recording"},
+    {"id": "C-07", "name": "Remote access patch and update process", "owner_role": "Infrastructure Manager", "asset_ids": ["A-04"], "criteria": "Internet-facing gateway has documented supported versions and critical update handling"},
+    {"id": "C-08", "name": "Engineering document sharing controls", "owner_role": "Engineering Director", "asset_ids": ["A-06"], "criteria": "Confidential files are restricted and external links reviewed"},
+    {"id": "C-09", "name": "AI assistant data and access safeguards", "owner_role": "Digital Innovation Lead", "asset_ids": ["A-07", "A-06"], "criteria": "Approved data scope, least privilege and documented leakage testing"},
+    {"id": "C-10", "name": "Supplier bank detail change verification", "owner_role": "Finance Director", "asset_ids": ["A-08"], "criteria": "Independent verification of supplier bank detail changes and dual authorization"}
+  ],
+  "evidence": [
+    {"id": "E-01", "control_id": "C-01", "collected_on": "2026-09-20", "valid_until": "2026-12-20", "status": "partial", "observation": "MFA enabled for 480 of 500 workforce identities; 20 approved temporary exceptions."},
+    {"id": "E-02", "control_id": "C-01", "collected_on": "2026-12-10", "valid_until": "2027-01-10", "status": "partial", "observation": "MFA enabled for 460 of 500 workforce identities; 40 exceptions, including 12 beyond their approved expiry."},
+    {"id": "E-03", "control_id": "C-02", "collected_on": "2026-09-15", "valid_until": "2026-12-15", "status": "effective", "observation": "Quarterly review completed for workforce privileged and vendor accounts; all flagged accounts assigned to owners."},
+    {"id": "E-04", "control_id": "C-03", "collected_on": "2026-11-25", "valid_until": "2026-12-25", "status": "partial", "observation": "EDR heartbeat reported from 382 of 400 in-scope corporate endpoints and servers. 18 devices require reconciliation."},
+    {"id": "E-05", "control_id": "C-04", "collected_on": "2026-11-20", "valid_until": "2027-02-20", "status": "partial", "observation": "ERP restoration exercise completed in 11 hours against the company's 8-hour recovery objective."},
+    {"id": "E-06", "control_id": "C-05", "collected_on": "2026-09-10", "valid_until": "2026-12-10", "status": "effective", "observation": "Plant boundary rules matched the approved network diagram at the time of review; reassessment is due."},
+    {"id": "E-07", "control_id": "C-06", "collected_on": "2026-11-29", "valid_until": "2026-12-29", "status": "partial", "observation": "24 named vendor identities; 21 have time-limited access. Three legacy accounts have standing access."},
+    {"id": "E-08", "control_id": "C-07", "collected_on": "2026-12-08", "valid_until": "2027-01-08", "status": "unknown", "observation": "Gateway inventory includes a firmware version, but the latest patch verification record is unavailable."},
+    {"id": "E-09", "control_id": "C-08", "collected_on": "2026-11-30", "valid_until": "2026-12-30", "status": "partial", "observation": "Six of 112 externally shared confidential engineering documents require owner confirmation."},
+    {"id": "E-10", "control_id": "C-09", "collected_on": "2026-11-24", "valid_until": "2026-12-24", "status": "partial", "observation": "Approved pilot access is documented. Data leakage and malicious-document prompt-injection test results are pending."},
+    {"id": "E-11", "control_id": "C-10", "collected_on": "2026-12-01", "valid_until": "2027-03-01", "status": "partial", "observation": "Dual payment authorization is evidenced. Independent supplier callback verification is not consistently recorded."}
+  ],
+  "baseline_risks": [
+    {"id": "R-01", "name": "Workforce credential compromise", "asset_ids": ["A-01", "A-02", "A-06"], "control_ids": ["C-01", "C-02"], "owner_role": "IT Security Manager", "inherent_rating": {"likelihood": 4, "impact": 4}, "current_rating": {"likelihood": 3, "impact": 4}, "target_rating": {"likelihood": 2, "impact": 4}, "baseline_rationale": "Workforce authentication is internet-facing, and MFA coverage was assessed as partial at the baseline."},
+    {"id": "R-02", "name": "Ransomware disruption of production planning", "asset_ids": ["A-02", "A-03", "A-05"], "control_ids": ["C-03", "C-04"], "owner_role": "Head of Operations", "inherent_rating": {"likelihood": 4, "impact": 5}, "current_rating": {"likelihood": 3, "impact": 5}, "target_rating": {"likelihood": 2, "impact": 4}, "baseline_rationale": "ERP is essential to production scheduling; baseline management assessment assumed partial prevention and recovery capability."},
+    {"id": "R-03", "name": "Supplier remote access compromise affecting OT", "asset_ids": ["A-03", "A-04"], "control_ids": ["C-02", "C-05", "C-06"], "owner_role": "OT Engineering Manager", "inherent_rating": {"likelihood": 4, "impact": 5}, "current_rating": {"likelihood": 2, "impact": 5}, "target_rating": {"likelihood": 1, "impact": 5}, "baseline_rationale": "Vendor remote maintenance was expected to be restricted, with network boundary controls in place."},
+    {"id": "R-04", "name": "Unauthorized disclosure of engineering documents", "asset_ids": ["A-06"], "control_ids": ["C-01", "C-08"], "owner_role": "Engineering Director", "inherent_rating": {"likelihood": 4, "impact": 4}, "current_rating": {"likelihood": 3, "impact": 4}, "target_rating": {"likelihood": 2, "impact": 4}, "baseline_rationale": "Engineering documents are shared with selected suppliers under a partially implemented access review process."},
+    {"id": "R-05", "name": "Exploitation of internet-facing remote access gateway", "asset_ids": ["A-04"], "control_ids": ["C-07", "C-06"], "owner_role": "Infrastructure Manager", "inherent_rating": {"likelihood": 4, "impact": 5}, "current_rating": {"likelihood": 2, "impact": 5}, "target_rating": {"likelihood": 1, "impact": 5}, "baseline_rationale": "Internet-facing maintenance gateway was subject to a defined patch process at the baseline."},
+    {"id": "R-06", "name": "Engineering AI assistant discloses sensitive information", "asset_ids": ["A-07", "A-06"], "control_ids": ["C-09"], "owner_role": "Digital Innovation Lead", "inherent_rating": {"likelihood": 4, "impact": 4}, "current_rating": {"likelihood": 2, "impact": 4}, "target_rating": {"likelihood": 1, "impact": 4}, "baseline_rationale": "Pilot access was limited to a defined staff group and selected engineering documents."}
+  ]
+}
